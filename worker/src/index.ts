@@ -1,0 +1,117 @@
+import { buildCorsHeaders, jsonResponse, type Env } from "./cors";
+import { generateLekkaReply } from "./gemini";
+import { insertEnquiryToSupabase } from "./supabase";
+import { validateChatPayload, validateEnquiryInput } from "./validate";
+
+const worker = {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const corsHeaders = buildCorsHeaders(request, env);
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+
+    if (request.method === "GET" && (path === "/" || path === "/api/health")) {
+      return jsonResponse(
+        {
+          status: "ok",
+          service: "lekka-analytics-api",
+          configured: {
+            gemini: Boolean(env.GEMINI_API_KEY),
+            supabase: Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY),
+          },
+        },
+        200,
+        corsHeaders
+      );
+    }
+
+    if (request.method === "POST" && path === "/api/chat") {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON body." }, 400, corsHeaders);
+      }
+
+      const validation = validateChatPayload(body);
+      if (!validation.ok) {
+        return jsonResponse({ error: validation.error }, 400, corsHeaders);
+      }
+
+      try {
+        const reply = await generateLekkaReply(env, validation.messages);
+        return jsonResponse(reply, 200, corsHeaders);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Unknown error";
+        if (message === "GEMINI_NOT_CONFIGURED") {
+          return jsonResponse(
+            {
+              error:
+                "GEMINI_API_KEY is not configured on the Cloudflare Worker yet. Add it to worker/.dev.vars (local) or Wrangler secrets (production).",
+            },
+            503,
+            corsHeaders
+          );
+        }
+        return jsonResponse(
+          { error: "Unable to process chat request right now." },
+          502,
+          corsHeaders
+        );
+      }
+    }
+
+    if (request.method === "POST" && path === "/api/enquiries") {
+      let body: unknown;
+      try {
+        body = await request.json();
+      } catch {
+        return jsonResponse({ error: "Invalid JSON body." }, 400, corsHeaders);
+      }
+
+      const validation = validateEnquiryInput(body);
+      if (!validation.ok) {
+        return jsonResponse({ error: validation.error }, 400, corsHeaders);
+      }
+
+      try {
+        const saved = await insertEnquiryToSupabase(env, validation.data);
+        return jsonResponse(
+          {
+            success: true,
+            enquiryId: saved.id,
+            message:
+              "Thank you. Your enquiry has been securely recorded by Lekka Analytics.",
+          },
+          201,
+          corsHeaders
+        );
+      } catch (err) {
+        const message = err instanceof Error ? err.message : "Unknown error";
+        if (message === "SUPABASE_NOT_CONFIGURED") {
+          return jsonResponse(
+            {
+              error:
+                "Supabase credentials are not configured on the Cloudflare Worker yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+            },
+            503,
+            corsHeaders
+          );
+        }
+        return jsonResponse(
+          { error: "Failed to save enquiry. Please try again later." },
+          502,
+          corsHeaders
+        );
+      }
+    }
+
+    return jsonResponse({ error: "Route not found." }, 404, corsHeaders);
+  },
+};
+
+export default worker;

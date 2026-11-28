@@ -1,0 +1,13 @@
+name = "lekka-analytics-api"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[vars]
+# Comma-separated list of allowed frontend origins
+ALLOWED_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,https://lekkaanalytics.com,https://www.lekkaanalytics.com,https://lekka-analytics.pages.dev"
+GEMINI_MODEL = "gemini-2.5-flash"
+
+# Configure secrets in Cloudflare Dashboard or via CLI:
+#   npx wrangler secret put GEMINI_API_KEY
+#   npx wrangler secret put SUPABASE_URL
+#   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY

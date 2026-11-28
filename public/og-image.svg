@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="50%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#F6F8FB" />
+  <g opacity="0.22" stroke="#CBD5E1" stroke-width="1">
+    <path d="M0 120H1200M0 240H1200M0 360H1200M0 480H1200" />
+    <path d="M200 0V630M400 0V630M600 0V630M800 0V630M1000 0V630" />
+  </g>
+  <rect x="88" y="130" width="84" height="84" rx="16" fill="#0F172A" />
+  <path d="M112 150V190H152" stroke="url(#accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M121 179L132 167L140 174L153 157" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="153" cy="157" r="4" fill="#60A5FA" />
+  <text x="88" y="295" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Lekka Analytics</text>
+  <text x="88" y="360" fill="#047857" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="600">Turning Data Into Decisions.</text>
+  <text x="88" y="425" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="24">Data Analytics • Report Automation • Business Intelligence • Generative AI</text>
+  <rect x="88" y="478" width="280" height="46" rx="10" fill="#0F172A" />
+  <text x="118" y="508" fill="#F8FAFC" font-family="monospace" font-size="18">info@lekkaanalytics.com</text>
+</svg>

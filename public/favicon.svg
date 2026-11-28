@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="lekkaGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#0D9488" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0F172A" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#lekkaGrad)" stroke-opacity="0.4" stroke-width="2" />
+  <path d="M18 16V44H46" stroke="url(#lekkaGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M25 36L33 27L39 32L48 20" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="48" cy="20" r="3.5" fill="#60A5FA" />
+</svg>
