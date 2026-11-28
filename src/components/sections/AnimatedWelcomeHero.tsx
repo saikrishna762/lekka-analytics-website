@@ -83,7 +83,7 @@ export function AnimatedWelcomeHero() {
               }}
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg"
             >
-              Lekka Analytics is an independent analytics studio helping
+              Lekka Analytics is an independent data analytics company helping
               startups, small businesses, e-commerce brands, and growing
               companies automate manual reporting, uncover customer insights,
               and deploy grounded AI workflows.

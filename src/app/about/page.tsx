@@ -25,7 +25,7 @@ import { WhyLekkaDifferent } from "@/components/sections/WhyLekkaDifferent";
 export const metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "About Lekka Analytics — an independent analytics studio founded by Sai Krishna. Less manual reporting. Clearer business decisions.",
+    "About Lekka Analytics — an independent data analytics company founded by Sai Krishna. Less manual reporting. Clearer business decisions.",
   path: "/about",
 });
 

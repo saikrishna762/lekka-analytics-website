@@ -10,9 +10,9 @@ export const SITE_CONFIG = {
   deckTagline: "Less manual reporting. Clearer business decisions.",
   founder: "Sai Krishna",
   studioPositioning:
-    "An independent analytics studio — you work directly with the analyst building your reports, dashboards, and AI workflows.",
+    "An independent data analytics company — you work directly with the analyst building your reports, dashboards, and AI workflows.",
   description:
-    "Independent Data Analytics, Report Automation, Business Intelligence, Cloud Data Engineering, and Generative AI studio helping startups, SMBs, e-commerce, retail, and growing companies turn raw spreadsheets and operational data into clear decisions.",
+    "Lekka Analytics delivers Data Analytics, Report Automation, Business Intelligence, Cloud Data Engineering, and Generative AI solutions helping startups, SMBs, e-commerce, retail, and growing companies turn raw spreadsheets and operational data into clear decisions.",
   email: "info@lekkaanalytics.com",
   phone: "+91 96762 95867",
   location: "Remote-First • Global Delivery",

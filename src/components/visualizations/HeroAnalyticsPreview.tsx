@@ -35,7 +35,7 @@ export function HeroAnalyticsPreview() {
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
           <span className="ml-2 font-mono text-xs text-slate-400">
-            lekka-analytics-studio
+            lekka-analytics
           </span>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-950/60 px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-emerald-300">

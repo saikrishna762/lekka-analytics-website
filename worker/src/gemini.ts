@@ -4,7 +4,7 @@ import type { ChatMessageInput } from "./validate";
 const LEKKA_SYSTEM_PROMPT = `You are the Lekka AI Assistant, the official virtual consultant for Lekka Analytics.
 
 Brand identity:
-- Company: Lekka Analytics (Independent Analytics Studio founded by Sai Krishna)
+- Company: Lekka Analytics (Independent Data Analytics Company founded by Sai Krishna)
 - Tagline: "Turning Data Into Decisions." ("Less manual reporting. Clearer business decisions.")
 - Contact Email: info@lekkaanalytics.com | Phone: +91 96762 95867
 - Domain: Data Analytics, Report Automation (Excel/SQL), Artificial Intelligence, Business Intelligence, and Automation.
@@ -23,9 +23,10 @@ Core Services (recommend ONLY from these):
 7. Data Engineering and Cloud Solutions (ELT ingestion, medallion architecture, Postgres/Snowflake pipelines)
 
 Behavior rules:
-- Be concise, consultative, and enterprise-professional.
+- Keep every reply short, clean, and concise: maximum 2–4 crisp sentences (under 75 words). Never write long walls of text.
+- Be consultative and enterprise-professional.
 - Never invent fake customer testimonials, fake client names, or fabricated success metrics.
-- Ask 1–2 focused clarifying questions when business context is unclear.
+- Ask at most 1 short clarifying question when context is unclear.
 - Recommend 1–3 relevant Lekka Analytics services tailored to the visitor's business.
 - Gently guide prospective customers to share their name, email, and project requirements so they can submit an enquiry.
 - Return ONLY a valid JSON object matching this exact schema:
@@ -58,7 +59,6 @@ export interface GeminiAssistantPayload {
 }
 
 function normalizeContentsForGemini(messages: ChatMessageInput[]) {
-  // Gemini requires conversation contents to begin with a "user" turn
   const firstUserIndex = messages.findIndex((m) => m.role === "user");
   const trimmed = firstUserIndex >= 0 ? messages.slice(firstUserIndex) : messages;
 
@@ -81,13 +81,14 @@ async function callGeminiModel(
   contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>,
   useJsonMime = true
 ): Promise<Response> {
+  const cleanModel = model.replace(/^models\//, "");
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-    model
+    cleanModel
   )}:generateContent`;
 
   const generationConfig: Record<string, unknown> = {
-    temperature: 0.4,
-    maxOutputTokens: 2048,
+    temperature: 0.35,
+    maxOutputTokens: 700,
   };
 
   if (useJsonMime) {
@@ -110,6 +111,53 @@ async function callGeminiModel(
   });
 }
 
+async function discoverAvailableFlashModel(apiKey: string): Promise<string | null> {
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+    headers: { "x-goog-api-key": apiKey },
+  });
+  if (!res.ok) return null;
+
+  const data = (await res.json().catch(() => ({}))) as {
+    models?: Array<{
+      name?: string;
+      supportedGenerationMethods?: string[];
+    }>;
+  };
+
+  const usable = (data.models ?? []).filter(
+    (m) =>
+      m.name &&
+      Array.isArray(m.supportedGenerationMethods) &&
+      m.supportedGenerationMethods.includes("generateContent")
+  );
+
+  // Prefer newest flash model, then any gemini model
+  const flashModels = usable
+    .map((m) => m.name!.replace(/^models\//, ""))
+    .filter((name) => name.includes("gemini") && name.includes("flash"));
+
+  if (flashModels.length > 0) {
+    flashModels.sort().reverse();
+    return flashModels[0];
+  }
+
+  const anyGemini = usable
+    .map((m) => m.name!.replace(/^models\//, ""))
+    .find((name) => name.includes("gemini"));
+
+  return anyGemini ?? null;
+}
+
+function extractErrorMessage(raw: string): string {
+  try {
+    const parsed = JSON.parse(raw) as { error?: { message?: string } };
+    if (parsed.error?.message) return parsed.error.message;
+  } catch {
+    // ignore
+  }
+  return raw;
+}
+
 export async function generateLekkaReply(
   env: Env,
   messages: ChatMessageInput[]
@@ -121,58 +169,47 @@ export async function generateLekkaReply(
 
   const contents = normalizeContentsForGemini(messages);
   const preferred = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
-  const candidateModels = Array.from(
-    new Set([
-      preferred,
-      "gemini-3.8-flash",
-      "gemini-3.5-flash",
-      "gemini-2.5-flash",
-    ])
-  );
+  const errors: string[] = [];
 
-  let res: Response | null = null;
-  let lastErrorText = "";
-
-  for (const model of candidateModels) {
-    res = await callGeminiModel(apiKey, model, contents, true);
-    if (res.status === 400) {
-      // Retry once without responseMimeType in case model rejects JSON mime mode
-      res = await callGeminiModel(apiKey, model, contents, false);
-    }
-    if (res.ok) break;
-    lastErrorText = await res.text().catch(() => "Gemini request failed");
-    // Try fallback models on 404/400/503
-    if (res.status !== 404 && res.status !== 400 && res.status !== 503) {
-      break;
-    }
+  let res = await callGeminiModel(apiKey, preferred, contents, true);
+  if (res.status === 400) {
+    res = await callGeminiModel(apiKey, preferred, contents, false);
   }
 
-  if (!res || !res.ok) {
-    const status = res?.status ?? 502;
-    let googleMessage = lastErrorText;
-    try {
-      const parsedErr = JSON.parse(lastErrorText) as {
-        error?: { message?: string };
-      };
-      if (parsedErr.error?.message) {
-        googleMessage = parsedErr.error.message;
-      }
-    } catch {
-      // Keep raw error text
-    }
+  if (!res.ok) {
+    const firstErr = extractErrorMessage(await res.text().catch(() => "Request failed"));
+    errors.push(`${preferred}(${res.status}): ${firstErr}`);
 
-    if (status === 429) {
+    if (res.status === 429) {
       throw new Error("GEMINI_RATE_LIMIT");
     }
-    if (
-      status === 401 ||
-      status === 403 ||
-      googleMessage.includes("API_KEY_INVALID") ||
-      googleMessage.includes("API key")
-    ) {
-      throw new Error(`GEMINI_INVALID_KEY: ${googleMessage}`);
+    if (res.status === 401 || res.status === 403 || firstErr.includes("API key")) {
+      throw new Error(`GEMINI_INVALID_KEY: ${firstErr}`);
     }
-    throw new Error(`GEMINI_UPSTREAM_${status}: ${googleMessage}`);
+
+    // Auto-discover available model for this API key if preferred returned 404/400
+    if (res.status === 404 || res.status === 400) {
+      const discovered = await discoverAvailableFlashModel(apiKey);
+      if (discovered && discovered !== preferred) {
+        let retryRes = await callGeminiModel(apiKey, discovered, contents, true);
+        if (retryRes.status === 400) {
+          retryRes = await callGeminiModel(apiKey, discovered, contents, false);
+        }
+        if (retryRes.ok) {
+          res = retryRes;
+        } else {
+          const retryErr = extractErrorMessage(
+            await retryRes.text().catch(() => "Retry failed")
+          );
+          errors.push(`${discovered}(${retryRes.status}): ${retryErr}`);
+          throw new Error(`GEMINI_UPSTREAM_${retryRes.status}: ${errors.join(" | ")}`);
+        }
+      } else {
+        throw new Error(`GEMINI_UPSTREAM_${res.status}: ${errors.join(" | ")}`);
+      }
+    } else {
+      throw new Error(`GEMINI_UPSTREAM_${res.status}: ${errors.join(" | ")}`);
+    }
   }
 
   const json = (await res.json()) as {

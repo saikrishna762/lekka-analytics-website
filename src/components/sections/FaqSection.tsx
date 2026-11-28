@@ -12,7 +12,7 @@ const FAQS = [
   },
   {
     q: "How is working with Lekka Analytics different from hiring a large agency?",
-    a: "Lekka Analytics is an independent analytics studio founded by Sai Krishna. You work directly with the analyst building your reports, SQL models, Power BI/Tableau dashboards, and AI automation—with plain-language communication and zero agency handoff delays.",
+    a: "Lekka Analytics is an independent data analytics company founded by Sai Krishna. You work directly with the analyst building your reports, SQL models, Power BI/Tableau dashboards, and AI automation—with plain-language communication and zero agency handoff delays.",
   },
   {
     q: "How is engagement scope and delivery structured?",
