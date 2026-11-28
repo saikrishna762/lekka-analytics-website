@@ -88,7 +88,7 @@ async function callGeminiModel(
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.35,
-    maxOutputTokens: 700,
+    maxOutputTokens: 2048,
   };
 
   if (useJsonMime) {
@@ -243,8 +243,16 @@ export async function generateLekkaReply(
       extractedLead: parsed.extractedLead,
     };
   } catch {
+    // Recover clean reply text if JSON was partially wrapped or truncated
+    const replyMatch = cleanedText.match(/"reply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+    const recoveredReply = replyMatch
+      ? replyMatch[1].replace(/\\n/g, "\n").replace(/\\"/g, '"')
+      : cleanedText.startsWith("{")
+      ? "I can help recommend the right Lekka Analytics service for your goals. Could you share a bit more about your business and reporting needs?"
+      : cleanedText;
+
     return {
-      reply: rawText,
+      reply: recoveredReply,
       recommendedServices: [],
       suggestEnquiryForm: false,
     };
