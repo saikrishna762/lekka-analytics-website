@@ -86,13 +86,9 @@ async function callGeminiModel(
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.4,
-    maxOutputTokens: 1024,
+    maxOutputTokens: 2048,
     responseMimeType: "application/json",
   };
-
-  if (model.startsWith("gemini-2.5")) {
-    generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
 
   return fetch(endpoint, {
     method: "POST",
@@ -122,7 +118,12 @@ export async function generateLekkaReply(
   const contents = normalizeContentsForGemini(messages);
   const preferred = env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
   const candidateModels = Array.from(
-    new Set([preferred, "gemini-2.5-flash", "gemini-2.0-flash"])
+    new Set([
+      preferred,
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite",
+      "gemini-2.0-flash",
+    ])
   );
 
   let res: Response | null = null;
@@ -132,21 +133,38 @@ export async function generateLekkaReply(
     res = await callGeminiModel(apiKey, model, contents);
     if (res.ok) break;
     lastErrorText = await res.text().catch(() => "Gemini request failed");
-    // Only try fallback model on 404/400 model-unavailable errors
-    if (res.status !== 404 && res.status !== 400) {
+    // Try fallback models on 404/400/503
+    if (res.status !== 404 && res.status !== 400 && res.status !== 503) {
       break;
     }
   }
 
   if (!res || !res.ok) {
     const status = res?.status ?? 502;
+    let googleMessage = lastErrorText;
+    try {
+      const parsedErr = JSON.parse(lastErrorText) as {
+        error?: { message?: string };
+      };
+      if (parsedErr.error?.message) {
+        googleMessage = parsedErr.error.message;
+      }
+    } catch {
+      // Keep raw error text
+    }
+
     if (status === 429) {
       throw new Error("GEMINI_RATE_LIMIT");
     }
-    if (status === 401 || status === 403 || lastErrorText.includes("API_KEY_INVALID")) {
-      throw new Error("GEMINI_INVALID_KEY");
+    if (
+      status === 401 ||
+      status === 403 ||
+      googleMessage.includes("API_KEY_INVALID") ||
+      googleMessage.includes("API key")
+    ) {
+      throw new Error(`GEMINI_INVALID_KEY: ${googleMessage}`);
     }
-    throw new Error(`Gemini API error (${status}): ${lastErrorText}`);
+    throw new Error(`GEMINI_UPSTREAM_${status}: ${googleMessage}`);
   }
 
   const json = (await res.json()) as {

@@ -16,13 +16,15 @@ export function buildPageMetadata({
 }: BuildMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_CONFIG.url.replace(/\/$/, "")}${normalizedPath}`;
-  const fullTitle =
-    normalizedPath === "/"
-      ? `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`
-      : `${title} | ${SITE_CONFIG.name}`;
+  const isHome = normalizedPath === "/";
+  const fullTitle = isHome
+    ? `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`
+    : `${title} | ${SITE_CONFIG.name}`;
 
   return {
-    title: fullTitle,
+    title: isHome
+      ? { absolute: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}` }
+      : title,
     description,
     keywords: [
       "Lekka Analytics",

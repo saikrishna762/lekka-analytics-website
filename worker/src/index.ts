@@ -58,11 +58,12 @@ const worker = {
             corsHeaders
           );
         }
-        if (message === "GEMINI_INVALID_KEY") {
+        if (message.startsWith("GEMINI_INVALID_KEY")) {
           return jsonResponse(
             {
               error:
                 "Gemini API key appears invalid or restricted. Please re-check GEMINI_API_KEY in Wrangler secrets.",
+              detail: message,
             },
             502,
             corsHeaders
@@ -79,7 +80,10 @@ const worker = {
           );
         }
         return jsonResponse(
-          { error: "Unable to process chat request right now." },
+          {
+            error: "Unable to process chat request right now.",
+            detail: message.slice(0, 300),
+          },
           502,
           corsHeaders
         );
