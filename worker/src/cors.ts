@@ -17,10 +17,16 @@ export function buildCorsHeaders(request: Request, env: Env): Record<string, str
     origin.startsWith("http://localhost:") ||
     origin.startsWith("http://127.0.0.1:");
 
+  const isPagesOrigin =
+    /^https:\/\/([a-z0-9-]+\.)?lekka-analytics[a-z0-9-]*\.pages\.dev$/i.test(
+      origin
+    );
+
   const allowOrigin =
     allowedList.includes(origin) ||
     allowedList.includes("*") ||
-    isLocalOrigin
+    isLocalOrigin ||
+    isPagesOrigin
       ? origin
       : allowedList[0] ?? "*";
 
