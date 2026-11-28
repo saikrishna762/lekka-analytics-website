@@ -217,7 +217,7 @@ export function LekkaAssistant() {
                     Lekka AI Assistant
                   </p>
                   <p className="text-[11px] text-emerald-400">
-                    Powered by Gemini • Secure Worker API
+                    Analytics &amp; Automation Consultant
                   </p>
                 </div>
               </div>

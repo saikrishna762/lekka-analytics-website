@@ -57,26 +57,44 @@ export interface GeminiAssistantPayload {
   };
 }
 
-export async function generateLekkaReply(
-  env: Env,
-  messages: ChatMessageInput[]
-): Promise<GeminiAssistantPayload> {
-  const apiKey = env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error("GEMINI_NOT_CONFIGURED");
-  }
+function normalizeContentsForGemini(messages: ChatMessageInput[]) {
+  // Gemini requires conversation contents to begin with a "user" turn
+  const firstUserIndex = messages.findIndex((m) => m.role === "user");
+  const trimmed = firstUserIndex >= 0 ? messages.slice(firstUserIndex) : messages;
 
-  const model = env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }> = [];
+  for (const msg of trimmed) {
+    const geminiRole: "user" | "model" = msg.role === "assistant" ? "model" : "user";
+    const last = contents[contents.length - 1];
+    if (last && last.role === geminiRole) {
+      last.parts[0].text += `\n${msg.content}`;
+    } else {
+      contents.push({ role: geminiRole, parts: [{ text: msg.content }] });
+    }
+  }
+  return contents;
+}
+
+async function callGeminiModel(
+  apiKey: string,
+  model: string,
+  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>
+): Promise<Response> {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
   )}:generateContent`;
 
-  const contents = messages.map((msg) => ({
-    role: msg.role === "assistant" ? "model" : "user",
-    parts: [{ text: msg.content }],
-  }));
+  const generationConfig: Record<string, unknown> = {
+    temperature: 0.4,
+    maxOutputTokens: 1024,
+    responseMimeType: "application/json",
+  };
 
-  const res = await fetch(endpoint, {
+  if (model.startsWith("gemini-2.5")) {
+    generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
+  return fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -87,17 +105,48 @@ export async function generateLekkaReply(
         parts: [{ text: LEKKA_SYSTEM_PROMPT }],
       },
       contents,
-      generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 700,
-        responseMimeType: "application/json",
-      },
+      generationConfig,
     }),
   });
+}
 
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "Gemini request failed");
-    throw new Error(`Gemini API error (${res.status}): ${detail}`);
+export async function generateLekkaReply(
+  env: Env,
+  messages: ChatMessageInput[]
+): Promise<GeminiAssistantPayload> {
+  const apiKey = env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error("GEMINI_NOT_CONFIGURED");
+  }
+
+  const contents = normalizeContentsForGemini(messages);
+  const preferred = env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const candidateModels = Array.from(
+    new Set([preferred, "gemini-2.5-flash", "gemini-2.0-flash"])
+  );
+
+  let res: Response | null = null;
+  let lastErrorText = "";
+
+  for (const model of candidateModels) {
+    res = await callGeminiModel(apiKey, model, contents);
+    if (res.ok) break;
+    lastErrorText = await res.text().catch(() => "Gemini request failed");
+    // Only try fallback model on 404/400 model-unavailable errors
+    if (res.status !== 404 && res.status !== 400) {
+      break;
+    }
+  }
+
+  if (!res || !res.ok) {
+    const status = res?.status ?? 502;
+    if (status === 429) {
+      throw new Error("GEMINI_RATE_LIMIT");
+    }
+    if (status === 401 || status === 403 || lastErrorText.includes("API_KEY_INVALID")) {
+      throw new Error("GEMINI_INVALID_KEY");
+    }
+    throw new Error(`Gemini API error (${status}): ${lastErrorText}`);
   }
 
   const json = (await res.json()) as {

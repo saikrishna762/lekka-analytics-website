@@ -47,6 +47,7 @@ const worker = {
         return jsonResponse(reply, 200, corsHeaders);
       } catch (err) {
         const message = err instanceof Error ? err.message : "Unknown error";
+        console.error("Chat endpoint error:", message);
         if (message === "GEMINI_NOT_CONFIGURED") {
           return jsonResponse(
             {
@@ -54,6 +55,26 @@ const worker = {
                 "GEMINI_API_KEY is not configured on the Cloudflare Worker yet. Add it to worker/.dev.vars (local) or Wrangler secrets (production).",
             },
             503,
+            corsHeaders
+          );
+        }
+        if (message === "GEMINI_INVALID_KEY") {
+          return jsonResponse(
+            {
+              error:
+                "Gemini API key appears invalid or restricted. Please re-check GEMINI_API_KEY in Wrangler secrets.",
+            },
+            502,
+            corsHeaders
+          );
+        }
+        if (message === "GEMINI_RATE_LIMIT") {
+          return jsonResponse(
+            {
+              error:
+                "Lekka AI Assistant is receiving high traffic right now. Please try again in a few seconds or use the Enquiry form.",
+            },
+            429,
             corsHeaders
           );
         }
