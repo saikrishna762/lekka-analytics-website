@@ -78,7 +78,8 @@ function normalizeContentsForGemini(messages: ChatMessageInput[]) {
 async function callGeminiModel(
   apiKey: string,
   model: string,
-  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>
+  contents: Array<{ role: "user" | "model"; parts: Array<{ text: string }> }>,
+  useJsonMime = true
 ): Promise<Response> {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
@@ -87,8 +88,11 @@ async function callGeminiModel(
   const generationConfig: Record<string, unknown> = {
     temperature: 0.4,
     maxOutputTokens: 2048,
-    responseMimeType: "application/json",
   };
+
+  if (useJsonMime) {
+    generationConfig.responseMimeType = "application/json";
+  }
 
   return fetch(endpoint, {
     method: "POST",
@@ -116,13 +120,13 @@ export async function generateLekkaReply(
   }
 
   const contents = normalizeContentsForGemini(messages);
-  const preferred = env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const preferred = env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
   const candidateModels = Array.from(
     new Set([
       preferred,
+      "gemini-3.8-flash",
+      "gemini-3.5-flash",
       "gemini-2.5-flash",
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash",
     ])
   );
 
@@ -130,7 +134,11 @@ export async function generateLekkaReply(
   let lastErrorText = "";
 
   for (const model of candidateModels) {
-    res = await callGeminiModel(apiKey, model, contents);
+    res = await callGeminiModel(apiKey, model, contents, true);
+    if (res.status === 400) {
+      // Retry once without responseMimeType in case model rejects JSON mime mode
+      res = await callGeminiModel(apiKey, model, contents, false);
+    }
     if (res.ok) break;
     lastErrorText = await res.text().catch(() => "Gemini request failed");
     // Try fallback models on 404/400/503
@@ -180,8 +188,13 @@ export async function generateLekkaReply(
     throw new Error("Gemini returned an empty response.");
   }
 
+  const cleanedText = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "");
+
   try {
-    const parsed = JSON.parse(rawText) as Partial<GeminiAssistantPayload>;
+    const parsed = JSON.parse(cleanedText) as Partial<GeminiAssistantPayload>;
     return {
       reply:
         parsed.reply ||
