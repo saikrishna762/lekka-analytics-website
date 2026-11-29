@@ -121,30 +121,28 @@ export function ContactForm() {
 
   if (successInfo) {
     return (
-      <Card className="p-6 sm:p-8">
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-6 sm:p-8 text-center"
-        >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <CheckCircle2 className="h-6 w-6" />
+      <Card className="p-8 sm:p-12">
+        <div role="status" className="mx-auto max-w-lg text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
+            <CheckCircle2 className="h-7 w-7" />
           </div>
-          <h2 className="mt-4 font-display text-xl font-bold text-emerald-950">
+          <h2 className="mt-5 font-display text-2xl font-bold text-slate-900">
             Success! Enquiry Submitted
           </h2>
-          <p className="mt-2 text-sm text-emerald-900">
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
             We have received your details and will let you know within 24 hours.
           </p>
           {successInfo.enquiryId && (
-            <div className="mt-4 inline-block rounded-lg border border-emerald-200 bg-white px-4 py-2 font-mono text-xs font-semibold text-emerald-800">
-              Reference ID: {successInfo.enquiryId}
+            <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 font-mono text-xs text-slate-700">
+              <span className="font-semibold text-slate-900">Reference ID:</span>
+              <span className="text-emerald-700">{successInfo.enquiryId}</span>
             </div>
           )}
-          <div className="mt-6">
+          <div className="mt-7 border-t border-slate-100 pt-5">
             <button
               type="button"
               onClick={() => setSuccessInfo(null)}
-              className="text-xs font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950 cursor-pointer"
+              className="text-xs font-semibold text-emerald-700 underline underline-offset-4 hover:text-emerald-900 cursor-pointer"
             >
               Submit another enquiry
             </button>
@@ -337,17 +335,13 @@ export function ContactForm() {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <p className="flex items-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="h-4 w-4 text-emerald-700" />
-            Protected by Cloudflare
-          </p>
-
+        <div className="space-y-3 pt-2">
           <Button
             type="submit"
             variant="primary"
             size="lg"
             disabled={isSubmitting}
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -361,6 +355,11 @@ export function ContactForm() {
               </>
             )}
           </Button>
+
+          <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-emerald-700" />
+            Protected by Cloudflare
+          </p>
         </div>
       </form>
     </Card>
