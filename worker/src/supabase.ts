@@ -1,6 +1,23 @@
 import type { Env } from "./cors";
 import type { EnquiryInput } from "./validate";
 
+async function postEnquiryRow(
+  supabaseUrl: string,
+  serviceKey: string,
+  row: Record<string, unknown>
+): Promise<Response> {
+  return fetch(`${supabaseUrl}/rest/v1/enquiries`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      apikey: serviceKey,
+      Authorization: `Bearer ${serviceKey}`,
+      Prefer: "return=representation",
+    },
+    body: JSON.stringify(row),
+  });
+}
+
 export async function insertEnquiryToSupabase(
   env: Env,
   enquiry: EnquiryInput
@@ -12,24 +29,35 @@ export async function insertEnquiryToSupabase(
     throw new Error("SUPABASE_NOT_CONFIGURED");
   }
 
-  const response = await fetch(`${supabaseUrl}/rest/v1/enquiries`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
-      Prefer: "return=representation",
-    },
-    body: JSON.stringify({
-      name: enquiry.name,
-      email: enquiry.email,
-      company: enquiry.company || null,
-      business_type: enquiry.businessType || null,
-      service_interest: enquiry.serviceInterest || null,
-      requirements: enquiry.requirements,
-      source: enquiry.source,
-    }),
+  const baseRow: Record<string, unknown> = {
+    name: enquiry.name,
+    email: enquiry.email,
+    company: enquiry.company || null,
+    business_type: enquiry.businessType || null,
+    service_interest: enquiry.serviceInterest || null,
+    requirements: enquiry.requirements,
+    source: enquiry.source,
+  };
+
+  let response = await postEnquiryRow(supabaseUrl, serviceKey, {
+    ...baseRow,
+    phone: enquiry.phone || null,
   });
+
+  if (!response.ok && response.status === 400) {
+    const errPreview = await response.text().catch(() => "");
+    if (errPreview.toLowerCase().includes("phone")) {
+      const requirementsWithPhone = enquiry.phone
+        ? `${enquiry.requirements}\n\nContact Number: ${enquiry.phone}`.slice(0, 4000)
+        : enquiry.requirements;
+      response = await postEnquiryRow(supabaseUrl, serviceKey, {
+        ...baseRow,
+        requirements: requirementsWithPhone,
+      });
+    } else {
+      throw new Error(`Supabase insert failed (${response.status}): ${errPreview}`);
+    }
+  }
 
   if (!response.ok) {
     const errText = await response.text().catch(() => "Unknown error");

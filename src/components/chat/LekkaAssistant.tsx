@@ -60,6 +60,7 @@ export function LekkaAssistant() {
   const [showLeadForm, setShowLeadForm] = useState(false);
   const [leadName, setLeadName] = useState("");
   const [leadEmail, setLeadEmail] = useState("");
+  const [leadPhone, setLeadPhone] = useState("");
   const [leadService, setLeadService] = useState(SERVICES[0].title);
   const [leadRequirements, setLeadRequirements] = useState("");
   const [leadSubmitting, setLeadSubmitting] = useState(false);
@@ -182,13 +183,15 @@ export function LekkaAssistant() {
     const payload = {
       name: leadName.trim(),
       email: leadEmail.trim(),
+      phone: leadPhone.trim() || undefined,
       serviceInterest: leadService,
       requirements: leadRequirements.trim(),
       source: "ai_assistant" as const,
     };
 
     const errors = validateEnquiryPayload(payload);
-    const firstError = errors.name || errors.email || errors.requirements;
+    const firstError =
+      errors.name || errors.email || errors.phone || errors.requirements;
     if (firstError) {
       setLeadError(firstError);
       return;
@@ -197,20 +200,23 @@ export function LekkaAssistant() {
     setLeadSubmitting(true);
     try {
       const res = await submitEnquiry(payload);
-      setLeadSuccess(res.message);
+      setLeadSuccess(
+        `Success!${res.enquiryId ? ` Reference ID: ${res.enquiryId}.` : ""} We will let you know within 24 hours.`
+      );
       setShowLeadForm(false);
       setMessages((prev) => [
         ...prev,
         {
           id: createMessageId("lead-ok"),
           role: "assistant",
-          content: `Thank you, ${payload.name}. Your enquiry for ${payload.serviceInterest} has been securely saved${
-            res.enquiryId ? ` (Ref: ${res.enquiryId})` : ""
-          }. Our team will follow up at ${payload.email}.`,
+          content: `Success! Your enquiry has been submitted${
+            res.enquiryId ? ` (Reference ID: ${res.enquiryId})` : ""
+          }. We will review your request and let you know within 24 hours.`,
         },
       ]);
       setLeadName("");
       setLeadEmail("");
+      setLeadPhone("");
       setLeadRequirements("");
     } catch (err) {
       setLeadError(
@@ -415,6 +421,13 @@ export function LekkaAssistant() {
                     required
                     className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:outline-none"
                   />
+                  <input
+                    type="tel"
+                    value={leadPhone}
+                    onChange={(e) => setLeadPhone(e.target.value)}
+                    placeholder="Contact number (optional)"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-600 focus:outline-none"
+                  />
                   <select
                     value={leadService}
                     onChange={(e) => setLeadService(e.target.value)}
@@ -454,7 +467,7 @@ export function LekkaAssistant() {
                       ) : (
                         <Send className="h-3 w-3" />
                       )}
-                      Save Enquiry
+                      Submit
                     </button>
                   </div>
                 </form>

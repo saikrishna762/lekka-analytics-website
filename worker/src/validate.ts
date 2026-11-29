@@ -6,6 +6,7 @@ export interface ChatMessageInput {
 export interface EnquiryInput {
   name: string;
   email: string;
+  phone?: string;
   company?: string;
   businessType?: string;
   serviceInterest?: string;
@@ -14,6 +15,7 @@ export interface EnquiryInput {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[+\d\s().-]{7,25}$/;
 
 export function validateChatPayload(
   raw: unknown
@@ -63,6 +65,7 @@ export function validateEnquiryInput(
   const body = raw as Record<string, unknown>;
   const name = typeof body.name === "string" ? body.name.trim() : "";
   const email = typeof body.email === "string" ? body.email.trim() : "";
+  const phone = typeof body.phone === "string" ? body.phone.trim() : undefined;
   const company = typeof body.company === "string" ? body.company.trim() : undefined;
   const businessType =
     typeof body.businessType === "string" ? body.businessType.trim() : undefined;
@@ -86,6 +89,13 @@ export function validateEnquiryInput(
     return { ok: false, error: "Please provide a valid email address." };
   }
 
+  if (phone && !PHONE_REGEX.test(phone)) {
+    return {
+      ok: false,
+      error: "Please enter a valid contact number (or leave it blank).",
+    };
+  }
+
   if (requirements.length < 15 || requirements.length > 4000) {
     return {
       ok: false,
@@ -98,6 +108,7 @@ export function validateEnquiryInput(
     data: {
       name,
       email,
+      phone: phone ? phone.slice(0, 25) : undefined,
       company: company?.slice(0, 140),
       businessType: businessType?.slice(0, 80),
       serviceInterest: serviceInterest?.slice(0, 140),

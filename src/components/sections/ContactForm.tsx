@@ -56,6 +56,7 @@ export function ContactForm() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [businessType, setBusinessType] = useState(defaultBusiness);
   const [serviceInterest, setServiceInterest] = useState(defaultService);
@@ -77,6 +78,7 @@ export function ContactForm() {
     const payload = {
       name: name.trim(),
       email: email.trim(),
+      phone: phone.trim() || undefined,
       company: company.trim(),
       businessType,
       serviceInterest,
@@ -101,6 +103,7 @@ export function ContactForm() {
       });
       setName("");
       setEmail("");
+      setPhone("");
       setCompany("");
       setRequirements("");
     } catch (err) {
@@ -116,6 +119,41 @@ export function ContactForm() {
     }
   }
 
+  if (successInfo) {
+    return (
+      <Card className="p-6 sm:p-8">
+        <div
+          role="status"
+          className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-6 sm:p-8 text-center"
+        >
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+            <CheckCircle2 className="h-6 w-6" />
+          </div>
+          <h2 className="mt-4 font-display text-xl font-bold text-emerald-950">
+            Success! Enquiry Submitted
+          </h2>
+          <p className="mt-2 text-sm text-emerald-900">
+            We have received your details and will let you know within 24 hours.
+          </p>
+          {successInfo.enquiryId && (
+            <div className="mt-4 inline-block rounded-lg border border-emerald-200 bg-white px-4 py-2 font-mono text-xs font-semibold text-emerald-800">
+              Reference ID: {successInfo.enquiryId}
+            </div>
+          )}
+          <div className="mt-6">
+            <button
+              type="button"
+              onClick={() => setSuccessInfo(null)}
+              className="text-xs font-semibold text-emerald-800 underline underline-offset-4 hover:text-emerald-950 cursor-pointer"
+            >
+              Submit another enquiry
+            </button>
+          </div>
+        </div>
+      </Card>
+    );
+  }
+
   return (
     <Card className="p-6 sm:p-8">
       <div className="mb-6 border-b border-slate-200 pb-5">
@@ -123,34 +161,10 @@ export function ContactForm() {
           Tell Us About Your Data &amp; AI Goals
         </h2>
         <p className="mt-2 text-sm text-slate-600">
-          Share your current stack and objectives. Your enquiry is transmitted
-          through our Cloudflare Worker API and stored securely in Supabase.
+          Share your requirements below and we will get back to you within 24
+          hours.
         </p>
       </div>
-
-      {successInfo && (
-        <div
-          role="status"
-          className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5"
-        >
-          <div className="flex items-start gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-            <div>
-              <h3 className="font-semibold text-emerald-950">
-                Enquiry Received Successfully
-              </h3>
-              <p className="mt-1 text-sm text-emerald-900">
-                {successInfo.message}
-              </p>
-              {successInfo.enquiryId && (
-                <p className="mt-2 font-mono text-xs text-emerald-700">
-                  Reference ID: {successInfo.enquiryId}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
       {submitError && (
         <div
@@ -217,6 +231,27 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
+              htmlFor="contact-phone"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+            >
+              Contact Number <span className="font-normal lowercase text-slate-400">(optional)</span>
+            </label>
+            <input
+              id="contact-phone"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+91 98765 43210"
+              aria-invalid={Boolean(errors.phone)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+            />
+            {errors.phone && (
+              <p className="mt-1.5 text-xs text-rose-600">{errors.phone}</p>
+            )}
+          </div>
+
+          <div>
+            <label
               htmlFor="contact-company"
               className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
             >
@@ -231,7 +266,9 @@ export function ContactForm() {
               className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
             />
           </div>
+        </div>
 
+        <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
               htmlFor="contact-business-type"
@@ -252,27 +289,27 @@ export function ContactForm() {
               ))}
             </select>
           </div>
-        </div>
 
-        <div>
-          <label
-            htmlFor="contact-service"
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
-          >
-            Primary Service Interest
-          </label>
-          <select
-            id="contact-service"
-            value={serviceInterest}
-            onChange={(e) => setServiceInterest(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
-          >
-            {SERVICE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+          <div>
+            <label
+              htmlFor="contact-service"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700"
+            >
+              Primary Service Interest
+            </label>
+            <select
+              id="contact-service"
+              value={serviceInterest}
+              onChange={(e) => setServiceInterest(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 transition-colors focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/15"
+            >
+              {SERVICE_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div>
@@ -315,11 +352,11 @@ export function ContactForm() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Sending Enquiry...
+                Submitting...
               </>
             ) : (
               <>
-                Submit Project Enquiry
+                Submit
                 <Send className="h-4 w-4" />
               </>
             )}

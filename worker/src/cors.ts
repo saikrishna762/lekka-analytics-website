@@ -4,6 +4,10 @@ export interface Env {
   GEMINI_API_KEY?: string;
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
+  RESEND_API_KEY?: string;
+  ENQUIRY_TO_EMAIL?: string;
+  ENQUIRY_FROM_EMAIL?: string;
+  ENQUIRY_WEBHOOK_URL?: string;
 }
 
 export function buildCorsHeaders(request: Request, env: Env): Record<string, string> {

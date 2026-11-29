@@ -1,4 +1,5 @@
 import { buildCorsHeaders, jsonResponse, type Env } from "./cors";
+import { sendEnquiryNotificationEmail } from "./email";
 import { createStreamingChatResponse, generateLekkaReply } from "./gemini";
 import { insertEnquiryToSupabase } from "./supabase";
 import { validateChatPayload, validateEnquiryInput } from "./validate";
@@ -114,12 +115,18 @@ const worker = {
 
       try {
         const saved = await insertEnquiryToSupabase(env, validation.data);
+        const emailResult = await sendEnquiryNotificationEmail(
+          env,
+          validation.data,
+          saved.id
+        );
         return jsonResponse(
           {
             success: true,
             enquiryId: saved.id,
+            emailSent: emailResult.sent,
             message:
-              "Thank you. Your enquiry has been securely recorded by Lekka Analytics.",
+              "Success! Your enquiry has been submitted. We will get back to you within 24 hours.",
           },
           201,
           corsHeaders
