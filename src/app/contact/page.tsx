@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Clock, ExternalLink, Mail, Phone, ShieldCheck, Sparkles, User } from "lucide-react";
+import { Clock, ExternalLink, Mail, Phone, User } from "lucide-react";
 import { SITE_CONFIG } from "@/data/navigation";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -87,21 +87,6 @@ export default function ContactPage() {
                 <li>2. We review your current Excel, SQL, or cloud data sources.</li>
                 <li>3. You receive a clear, plain-language scope and recommendation.</li>
               </ul>
-            </Card>
-
-            <Card>
-              <div className="flex items-center gap-2 text-emerald-700">
-                <ShieldCheck className="h-5 w-5" />
-                <Sparkles className="h-4 w-4 text-blue-700" />
-              </div>
-              <h2 className="mt-3 font-display text-lg font-bold text-slate-900">
-                Secure Serverless Pipeline
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                Both our Contact Form and the Lekka AI Assistant route requests
-                through an isolated Cloudflare Worker API with Row Level
-                Security enabled on Supabase.
-              </p>
             </Card>
           </div>
         </div>
