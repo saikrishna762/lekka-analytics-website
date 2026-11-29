@@ -15,7 +15,6 @@ import {
   validateEnquiryPayload,
   type ValidationErrors,
 } from "@/lib/validation";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 
 const BUSINESS_TYPES = [
@@ -121,7 +120,7 @@ export function ContactForm() {
 
   if (successInfo) {
     return (
-      <Card className="p-8 sm:p-12">
+      <Card className="flex h-full w-full flex-col items-center justify-center p-8 sm:p-12">
         <div role="status" className="mx-auto max-w-lg text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
             <CheckCircle2 className="h-7 w-7" />
@@ -153,7 +152,7 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="p-6 sm:p-8">
+    <Card className="flex h-full w-full flex-col p-6 sm:p-8">
       <div className="mb-6 border-b border-slate-200 pb-5">
         <h2 className="font-display text-2xl font-bold text-slate-900">
           Tell Us About Your Data &amp; AI Goals
@@ -179,7 +178,12 @@ export function ContactForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="flex flex-1 flex-col justify-between gap-5"
+      >
+        <div className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
@@ -334,14 +338,13 @@ export function ContactForm() {
             </p>
           )}
         </div>
+        </div>
 
         <div className="space-y-3 pt-2">
-          <Button
+          <button
             type="submit"
-            variant="primary"
-            size="lg"
             disabled={isSubmitting}
-            className="w-full"
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-lg bg-gradient-to-r from-emerald-500 via-teal-600 to-emerald-600 px-6 py-3.5 text-sm sm:text-base font-bold tracking-wide text-white shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] ring-1 ring-emerald-400/50 transition-all duration-200 hover:from-emerald-400 hover:via-teal-500 hover:to-emerald-500 hover:shadow-[0_14px_32px_-6px_rgba(16,185,129,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
           >
             {isSubmitting ? (
               <>
@@ -354,7 +357,7 @@ export function ContactForm() {
                 <Send className="h-4 w-4" />
               </>
             )}
-          </Button>
+          </button>
 
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
             <ShieldCheck className="h-4 w-4 text-emerald-700" />
