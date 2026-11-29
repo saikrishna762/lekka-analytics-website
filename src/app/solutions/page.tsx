@@ -14,7 +14,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata = buildPageMetadata({
   title: "Solutions",
   description:
-    "Explore how Lekka Analytics turns manual Excel reporting into automated insights and business growth for Startups, SMBs, E-Commerce, Retail, Manufacturing, and Logistics.",
+    "Explore how Lekka Analytics combines Artificial Intelligence, Business Intelligence, and cloud data automation for Startups, SMBs, E-Commerce, Retail, Manufacturing, and Logistics.",
   path: "/solutions",
 });
 
@@ -22,9 +22,9 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Solutions • Less Manual Reporting. Clearer Business Decisions."
-        title="Turn Scattered Excel Sheets Into Actionable Business Growth"
-        description="See how Lekka Analytics transforms repetitive manual reporting into automated workflows, clear dashboards, customer segmentation, and forecasting."
+        eyebrow="AI & Business Intelligence Solutions"
+        title="Transform Fragmented Data Into Predictive BI & AI Intelligence"
+        description="See how Lekka Analytics unifies scattered spreadsheets, databases, and operational tools into automated Business Intelligence dashboards, forecasting, and AI workflows."
       />
 
       {/* Flagship Excel-to-Insights Workflow */}
@@ -36,9 +36,9 @@ export default function SolutionsPage() {
       <section className="border-y border-slate-300/70 bg-[#dfe7f0] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Flagship Focus • Report Automation"
-            title="Stop Rebuilding the Same Report Every Cycle"
-            description="Reporting repeats continuously—so automating consolidation, formatting, and KPI calculations creates immediate relief."
+            eyebrow="Business Intelligence & Automation"
+            title="Stop Rebuilding Reports — Let Automated BI & AI Surface Insights"
+            description="Unifying ingestion, transformation, and KPI intelligence frees your team to act on strategy instead of reconciling files."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">

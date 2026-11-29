@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, Gift, Sparkles } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { ReportingAuditCalculator } from "@/components/sections/ReportingAuditCalculator";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -10,42 +11,42 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export const metadata = buildPageMetadata({
   title: "Services",
   description:
-    "Explore Lekka Analytics services & seasonal Christmas offers (up to 50% off): Report Automation, Customer Behaviour Analytics, Funnel & CRO, Business Intelligence, SQL/Python/Snowflake, Generative AI & RAG.",
+    "Explore Lekka Analytics AI & Business Intelligence services and Christmas offers (up to 50% off): Generative AI & RAG, AI Workflow Agents, Power BI & Tableau BI, SQL/Python/Snowflake, and Customer Behaviour Analytics.",
   path: "/services",
 });
 
 const SEASONAL_TIERS = [
   {
-    name: "Basic Reporting",
+    name: "BI & Analytics Foundation",
     offerTag: "Up to 50% Off",
     badge: "Christmas Offer",
     featured: false,
     items: [
-      "Clean, structured Excel reports",
-      "Executive KPI summaries",
-      "Best for one defined reporting need",
+      "Unified Power BI, Tableau & KPI dashboards",
+      "Automated SQL & spreadsheet data consolidation",
+      "Best for leadership visibility and clean metrics",
     ],
   },
   {
-    name: "Business Analytics",
+    name: "Customer & Growth Intelligence",
     offerTag: "Up to 50% Off",
     badge: "Christmas Offer",
     featured: false,
     items: [
-      "Business performance analysis",
-      "Customer & repeat-buyer segmentation",
-      "Insights explained in plain language",
+      "Funnel drop-off & conversion optimization analysis",
+      "Customer retention, cohort & RFM segmentation",
+      "Predictive forecasting & plain-language action plans",
     ],
   },
   {
-    name: "Automation & Dashboards",
+    name: "AI Agents & Enterprise BI",
     offerTag: "Up to 50% Off",
     badge: "Best Value • Flagship Focus",
     featured: true,
     items: [
-      "Automated recurring reporting workflows",
-      "Interactive Power BI / Tableau dashboard setup",
-      "Consistent KPI tracking views across teams",
+      "Grounded Generative AI & RAG knowledge assistants",
+      "Autonomous workflow agents for triage & KPI digests",
+      "End-to-end Snowflake/SQL pipelines + executive BI",
     ],
   },
 ];
@@ -54,9 +55,9 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our Services"
-        title="Full-Spectrum Data Analytics, Report Automation & AI Solutions"
-        description="From Excel report automation and Snowflake data modeling to executive BI dashboards and grounded Generative AI workflows, every service is engineered for business clarity."
+        eyebrow="AI & Business Intelligence Services"
+        title="Generative AI, Autonomous Workflows & Enterprise Business Intelligence"
+        description="From grounded RAG assistants and AI workflow agents to Power BI, Tableau, and Snowflake intelligence, every capability is engineered for measurable business decisions."
       >
         <div className="flex flex-wrap gap-3">
           <Button href="/contact" variant="primary" size="md">
@@ -64,7 +65,7 @@ export default function ServicesPage() {
             <ArrowRight className="h-4 w-4" />
           </Button>
           <Button href="/solutions" variant="secondary" size="md">
-            See Excel-to-Insights Solutions
+            Explore AI &amp; BI Solutions
           </Button>
         </div>
       </PageHeader>
@@ -73,13 +74,17 @@ export default function ServicesPage() {
         <ServicesGrid />
       </section>
 
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+        <ReportingAuditCalculator />
+      </section>
+
       {/* Christmas & Seasonal Offers */}
       <section className="border-t border-slate-300/70 bg-[#dfe7f0] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Seasonal Promotion • Limited-Time Savings"
-            title="Christmas Offers — Up to 50% Off Introductory Engagements"
-            description="Launch your reporting automation, Power BI dashboards, or customer analytics with special seasonal discounts and a free initial 20-minute data audit."
+            title="Christmas Offers — Up to 50% Off Introductory AI & BI Engagements"
+            description="Launch your Generative AI assistant, workflow automation, or executive Business Intelligence suite with seasonal savings and a free initial 20-minute consultation."
           />
 
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -89,7 +94,7 @@ export default function ServicesPage() {
                 hover
                 className={`flex flex-col justify-between ${
                   tier.featured
-                    ? "border-emerald-600/50 bg-emerald-50/30"
+                    ? "border-emerald-600/50 bg-emerald-50/40"
                     : ""
                 }`}
               >
@@ -111,7 +116,7 @@ export default function ServicesPage() {
                   <h3 className="mt-4 font-display text-xl font-bold text-slate-900">
                     {tier.name}
                   </h3>
-                  <p className="mt-2 font-mono text-sm font-semibold text-blue-700">
+                  <p className="mt-2 font-mono text-sm font-semibold text-teal-800">
                     Tailored Scope • Free Initial Consultation
                   </p>
 
@@ -143,7 +148,7 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          <p className="mt-6 text-center text-xs text-slate-500">
+          <p className="mt-6 text-center text-xs text-slate-600">
             Christmas offer applies up to 50% off eligible introductory scopes
             booked during the seasonal window. Final scope is tailored to your
             data volume, tools, and business objectives.

@@ -33,9 +33,9 @@ const ICON_MAP: Record<ServiceItem["iconName"], React.ElementType> = {
 
 const CATEGORIES: ("All" | ServiceCategory)[] = [
   "All",
+  "AI & Automation",
   "Analytics & BI",
   "Data Engineering",
-  "AI & Automation",
 ];
 
 export function ServicesGrid() {

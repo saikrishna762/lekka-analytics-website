@@ -18,8 +18,8 @@ export default function ContactPage() {
     <>
       <PageHeader
         eyebrow="Let's Talk • Book a Free Initial Consultation"
-        title="Simplify Your Reporting & Turn Business Data Into Insights"
-        description="Tell us about your reporting, Excel automation, analytics, or AI challenges and we will discuss what is possible."
+        title="Build Your AI & Business Intelligence Advantage"
+        description="Tell us about your AI, RAG, Business Intelligence, or cloud data goals and we will outline a clear, practical roadmap."
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

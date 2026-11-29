@@ -34,9 +34,9 @@ export function Footer() {
               </div>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-              Data analytics, Business Intelligence, report automation, and
-              practical Generative AI automation built for startups, e-commerce
-              brands, and growing companies.
+              Artificial Intelligence, Business Intelligence, Cloud Data
+              Engineering, and Predictive Analytics built for startups,
+              e-commerce brands, and growing companies.
             </p>
             <div className="mt-5 space-y-2 text-xs text-slate-400">
               <a
@@ -134,7 +134,7 @@ export function Footer() {
             © {year} {SITE_CONFIG.name}. All rights reserved.
           </p>
           <p>
-            Data Analytics • Report Automation • Business Intelligence • Generative AI
+            Artificial Intelligence • Business Intelligence • Cloud Data Engineering • Automation
           </p>
         </div>
       </div>

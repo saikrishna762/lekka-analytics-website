@@ -7,12 +7,12 @@ export interface NavItem {
 export const SITE_CONFIG = {
   name: "Lekka Analytics",
   tagline: "Turning Data Into Decisions.",
-  deckTagline: "Less manual reporting. Clearer business decisions.",
+  deckTagline: "Artificial Intelligence & Business Intelligence for Modern Growth.",
   founder: "Sai Krishna",
   studioPositioning:
-    "An independent data analytics company — you work directly with the analyst building your reports, dashboards, and AI workflows.",
+    "An independent Artificial Intelligence and Business Intelligence company — you work directly with the engineer and analyst building your AI workflows, BI dashboards, and cloud data pipelines.",
   description:
-    "Lekka Analytics delivers Data Analytics, Report Automation, Business Intelligence, Cloud Data Engineering, and Generative AI solutions helping startups, SMBs, e-commerce, retail, and growing companies turn raw spreadsheets and operational data into clear decisions.",
+    "Lekka Analytics is an Artificial Intelligence and Business Intelligence company delivering Generative AI & RAG solutions, AI workflow agents, Power BI & Tableau dashboards, and Snowflake/SQL/Python analytics.",
   email: "info@lekkaanalytics.com",
   phone: "+91 96762 95867",
   location: "Remote-First • Global Delivery",
@@ -36,19 +36,19 @@ export const FOOTER_NAV = {
   company: [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
-    { label: "Projects & Blueprints", href: "/projects" },
+    { label: "Projects", href: "/projects" },
     { label: "Contact Us", href: "/contact" },
   ],
   capabilities: [
-    { label: "Customer Behaviour Analytics", href: "/services#customer-behaviour-analytics" },
-    { label: "Funnel & Conversion Optimization", href: "/services#funnel-analysis-cro" },
+    { label: "Generative AI & RAG Solutions", href: "/services#generative-ai-rag" },
+    { label: "AI Agents & Workflow Automation", href: "/services#ai-agents-automation" },
     { label: "Business Intelligence & Reporting", href: "/services#business-intelligence" },
     { label: "SQL, Python & Snowflake", href: "/services#sql-python-snowflake" },
   ],
   aiAndCloud: [
-    { label: "Generative AI & RAG Solutions", href: "/services#generative-ai-rag" },
-    { label: "AI Agents & Workflow Automation", href: "/services#ai-agents-automation" },
+    { label: "Customer Behaviour Analytics", href: "/services#customer-behaviour-analytics" },
+    { label: "Funnel & Conversion Optimization", href: "/services#funnel-analysis-cro" },
     { label: "Data Engineering & Cloud", href: "/services#data-engineering-cloud" },
-    { label: "Excel-to-Insights Solutions", href: "/solutions" },
+    { label: "AI & BI Solutions", href: "/solutions" },
   ],
 };

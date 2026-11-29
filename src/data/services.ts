@@ -1,4 +1,4 @@
-export type ServiceCategory = "Analytics & BI" | "Data Engineering" | "AI & Automation";
+export type ServiceCategory = "AI & Automation" | "Analytics & BI" | "Data Engineering";
 
 export interface ServiceItem {
   id: string;
@@ -21,6 +21,82 @@ export interface ServiceItem {
 }
 
 export const SERVICES: ServiceItem[] = [
+  {
+    id: "generative-ai-rag",
+    title: "Generative AI and RAG Solutions",
+    shortTitle: "GenAI & RAG",
+    category: "AI & Automation",
+    summary:
+      "Deploy secure Retrieval-Augmented Generation (RAG) assistants grounded in your company documentation, catalogs, and knowledge bases—with citations and guardrails.",
+    businessProblem:
+      "Generic chatbots hallucinate and cannot answer questions rooted in your private SOPs, product catalogs, or customer support history.",
+    deliverables: [
+      "Document ingestion, chunking & vector indexing pipelines",
+      "Grounded RAG Q&A assistants with source citations",
+      "Prompt engineering, evaluation harnesses & hallucination guardrails",
+      "Secure serverless API deployment with zero client-side key exposure",
+    ],
+    stack: ["Gemini API", "Vector Search", "Python", "TypeScript", "Cloudflare Workers"],
+    idealFor: ["Support Teams", "E-Commerce Catalogs", "Internal Knowledge Ops"],
+    iconName: "Sparkles",
+  },
+  {
+    id: "ai-agents-automation",
+    title: "AI Agents and Workflow Automation",
+    shortTitle: "AI Agents & Automation",
+    category: "AI & Automation",
+    summary:
+      "Automate repetitive operational workflows—lead qualification, ticket triage, KPI summarization, and CRM enrichment—using reliable AI agents.",
+    businessProblem:
+      "Skilled team members lose hours copying data between inboxes, CRMs, spreadsheets, and internal tools.",
+    deliverables: [
+      "Human-in-the-loop AI agents for triage, routing & drafting",
+      "Scheduled KPI digest and executive intelligence pipelines",
+      "CRM, helpdesk, and database webhook integrations",
+      "Observability logs, retry logic & fallback controls",
+    ],
+    stack: ["Gemini API", "Cloudflare Workers", "Supabase", "Python", "Webhooks"],
+    idealFor: ["Lean Operations Teams", "B2B Services", "Growing Companies"],
+    iconName: "Bot",
+  },
+  {
+    id: "business-intelligence",
+    title: "Business Intelligence and Reporting",
+    shortTitle: "BI & Reporting",
+    category: "Analytics & BI",
+    summary:
+      "Replace fragmented spreadsheets and manual reporting with single-source-of-truth Power BI & Tableau executive dashboards and automated KPI alerts.",
+    businessProblem:
+      "Finance, marketing, and operations often report conflicting numbers because metrics live in disconnected exports.",
+    deliverables: [
+      "Executive KPI semantic layer & unified metric definitions",
+      "Interactive self-serve Power BI & Tableau dashboards with RLS",
+      "Automated anomaly and threshold alerting",
+      "Margin, unit economics, and cashflow visibility views",
+    ],
+    stack: ["Power BI", "Tableau", "Looker Studio", "SQL", "DAX / LOD"],
+    idealFor: ["Founders & CFOs", "Small Businesses", "Growing Companies"],
+    iconName: "BarChart3",
+  },
+  {
+    id: "sql-python-snowflake",
+    title: "Data Analytics using SQL, Python and Snowflake",
+    shortTitle: "SQL, Python & Snowflake",
+    category: "Data Engineering",
+    summary:
+      "Deep analytical modeling, statistical forecasting, and scalable cloud warehouse transformations built on production SQL, Python, and Snowflake best practices.",
+    businessProblem:
+      "As data volume grows, ad-hoc scripts break and spreadsheet models stall—slowing down critical pricing, inventory, and growth decisions.",
+    deliverables: [
+      "Modular Snowflake SQL & dbt transformation models",
+      "Python pipelines for demand forecasting, EDA & clustering",
+      "Query performance tuning and warehouse cost optimization",
+      "Reproducible data quality tests and metric documentation",
+    ],
+    stack: ["Snowflake", "SQL", "Python", "pandas", "dbt Core"],
+    idealFor: ["Data-Intensive Startups", "Scale-ups", "Finance & Ops Teams"],
+    iconName: "Database",
+  },
   {
     id: "customer-behaviour-analytics",
     title: "Customer Behaviour Analytics",
@@ -60,90 +136,14 @@ export const SERVICES: ServiceItem[] = [
     iconName: "Filter",
   },
   {
-    id: "business-intelligence",
-    title: "Business Intelligence and Reporting",
-    shortTitle: "BI & Reporting",
-    category: "Analytics & BI",
-    summary:
-      "Replace fragmented spreadsheets and manual Monday-morning reporting with single-source-of-truth executive dashboards and automated KPI alerts.",
-    businessProblem:
-      "Finance, marketing, and operations often report conflicting numbers because metrics live in disconnected CSV exports.",
-    deliverables: [
-      "Executive KPI semantic layer & unified metric definitions",
-      "Interactive self-serve dashboards for leadership and ops teams",
-      "Automated weekly/daily anomaly and threshold alerting",
-      "Margin, unit economics, and cashflow visibility views",
-    ],
-    stack: ["Power BI", "Looker Studio", "Tableau", "Metabase", "SQL"],
-    idealFor: ["Founders & CFOs", "Small Businesses", "Growing Companies"],
-    iconName: "BarChart3",
-  },
-  {
-    id: "sql-python-snowflake",
-    title: "Data Analytics using SQL, Python and Snowflake",
-    shortTitle: "SQL, Python & Snowflake",
-    category: "Data Engineering",
-    summary:
-      "Deep analytical modeling, statistical forecasting, and scalable cloud warehouse transformations built on production SQL, Python, and Snowflake best practices.",
-    businessProblem:
-      "As data volume grows, ad-hoc scripts break and spreadsheet models stall—slowing down critical pricing, inventory, and growth decisions.",
-    deliverables: [
-      "Modular Snowflake SQL & dbt transformation models",
-      "Python notebooks & production jobs for forecasting and clustering",
-      "Query performance tuning and warehouse cost optimization",
-      "Reproducible data quality tests and metric documentation",
-    ],
-    stack: ["Snowflake", "SQL", "Python", "pandas", "dbt Core"],
-    idealFor: ["Data-Intensive Startups", "Scale-ups", "Finance & Ops Teams"],
-    iconName: "Database",
-  },
-  {
-    id: "generative-ai-rag",
-    title: "Generative AI and RAG Solutions",
-    shortTitle: "GenAI & RAG",
-    category: "AI & Automation",
-    summary:
-      "Deploy secure Retrieval-Augmented Generation (RAG) assistants grounded in your company documentation, catalogs, and knowledge bases—with citations and guardrails.",
-    businessProblem:
-      "Generic chatbots hallucinate and cannot answer questions rooted in your private SOPs, product catalogs, or customer support history.",
-    deliverables: [
-      "Document ingestion, chunking & vector indexing pipelines",
-      "Grounded RAG Q&A assistants with source citations",
-      "Prompt engineering, evaluation harnesses & hallucination guardrails",
-      "Secure serverless API deployment with zero client-side key exposure",
-    ],
-    stack: ["Gemini API", "Vector Search", "Python", "TypeScript", "Cloudflare Workers"],
-    idealFor: ["Support Teams", "E-Commerce Catalogs", "Internal Knowledge Ops"],
-    iconName: "Sparkles",
-  },
-  {
-    id: "ai-agents-automation",
-    title: "AI Agents and Workflow Automation",
-    shortTitle: "AI Agents & Automation",
-    category: "AI & Automation",
-    summary:
-      "Automate repetitive operational workflows—lead qualification, ticket triage, report summarization, and CRM enrichment—using reliable AI agents.",
-    businessProblem:
-      "Skilled team members lose hours every week copying data between inboxes, CRMs, spreadsheets, and internal tools.",
-    deliverables: [
-      "Human-in-the-loop AI agents for triage, routing & drafting",
-      "Scheduled KPI digest and executive summary pipelines",
-      "CRM, helpdesk, and database webhook integrations",
-      "Observability logs, retry logic & fallback controls",
-    ],
-    stack: ["Gemini API", "Cloudflare Workers", "Supabase", "Python", "Webhooks"],
-    idealFor: ["Lean Operations Teams", "B2B Services", "Growing Agencies"],
-    iconName: "Bot",
-  },
-  {
     id: "data-engineering-cloud",
     title: "Data Engineering and Cloud Solutions",
     shortTitle: "Data Engineering & Cloud",
     category: "Data Engineering",
     summary:
-      "Design resilient cloud data pipelines, modern ELT ingestion, and warehouse architectures that scale cleanly without runaway infrastructure bills.",
+      "Design resilient cloud data pipelines, modern ELT ingestion, and warehouse architectures that power reliable BI dashboards and enterprise AI.",
     businessProblem:
-      "Siloed SaaS tools (Shopify, Stripe, HubSpot, Postgres) make cross-functional reporting brittle and manually intensive.",
+      "Siloed SaaS tools (Shopify, Stripe, HubSpot, Postgres) make cross-functional BI and AI integration brittle and manually intensive.",
     deliverables: [
       "Automated ELT connectors from SaaS, ERP & transactional DBs",
       "Medallion (Bronze / Silver / Gold) cloud warehouse architecture",

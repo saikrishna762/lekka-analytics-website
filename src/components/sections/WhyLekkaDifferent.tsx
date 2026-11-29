@@ -19,49 +19,49 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const DIFFERENTIATORS = [
   {
     icon: UserCheck,
-    title: "Direct Access to the Analyst",
+    title: "Direct AI & BI Architect Access",
     description:
-      "No account-manager layers or handoffs. You work directly with Founder Sai Krishna from discovery through final delivery.",
+      "No account-manager layers or handoffs. You work directly with Founder Sai Krishna from architecture design through deployment.",
   },
   {
     icon: Repeat,
-    title: "Automation Over Repeat Retainers",
+    title: "Production AI & BI Automation",
     description:
-      "We automate recurring Excel, SQL, and BI workflows so your reports update consistently without endless manual hours.",
+      "We build grounded RAG systems, AI workflow agents, and automated BI pipelines so decisions happen continuously without manual bottlenecks.",
   },
   {
     icon: MessageSquareText,
-    title: "Plain-Language Business Clarity",
+    title: "Business Outcomes First",
     description:
-      "Every dashboard and analysis comes with clear takeaways and action steps—explained without unnecessary technical jargon.",
+      "Every AI workflow, Power BI dashboard, and Snowflake model is tied directly to conversion, retention, or operational efficiency.",
   },
   {
     icon: ShieldCheck,
-    title: "Right-Sized, Secure Architecture",
+    title: "Enterprise Security by Design",
     description:
-      "Start with the spreadsheets or databases you already use, protected by Row-Level Security (RLS) and server-side AI boundaries.",
+      "Row-Level Security (RLS) on BI dashboards, isolated server-side Gemini AI workers, and Supabase RLS protection from day one.",
   },
 ];
 
 const COMPARISON_ROWS = [
   {
-    dimension: "Who Builds Your Work",
-    lekka: "Direct collaboration with the senior analyst building your models",
+    dimension: "Who Builds Your System",
+    lekka: "Direct collaboration with the AI & BI engineer architecting your stack",
     others: "Pitched by seniors, handed off to rotating junior teams",
   },
   {
-    dimension: "Recurring Reporting",
-    lekka: "Automated once so your team stops rebuilding the same Excel sheet",
-    others: "Manual monthly prep billed repeatedly on long retainers",
+    dimension: "AI & BI Integration",
+    lekka: "Grounded RAG assistants, workflow agents & Power BI/Snowflake unified",
+    others: "Disconnected AI chatbots bolted onto messy, unverified data",
   },
   {
-    dimension: "Tooling & Budget Fit",
-    lekka: "Works with your existing Excel, SQL, Power BI, Tableau, or Snowflake",
-    others: "Pushes expensive enterprise licenses before you need them",
+    dimension: "Tooling & Cloud Fit",
+    lekka: "Integrates cleanly with Snowflake, SQL, Python, Power BI, Tableau & Excel",
+    others: "Pushes bloated software licenses before you need them",
   },
   {
     dimension: "Scope & Transparency",
-    lekka: "Clear scope upfront, free initial audit & honest deliverables",
+    lekka: "Clear scope upfront, free initial audit & measurable deliverables",
     others: "Vague estimates, hidden change orders, or vanity dashboards",
   },
 ];

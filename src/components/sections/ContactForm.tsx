@@ -29,9 +29,9 @@ const BUSINESS_TYPES = [
 
 const SERVICE_OPTIONS = [
   ...SERVICES.map((s) => s.title),
-  "Basic Reporting",
-  "Business Analytics",
-  "Automation & Dashboards",
+  "BI & Analytics Foundation",
+  "Customer & Growth Intelligence",
+  "AI Agents & Enterprise BI",
   "Multiple Services / Full Discovery",
 ];
 

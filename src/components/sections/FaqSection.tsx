@@ -7,12 +7,12 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const FAQS = [
   {
-    q: "Do we need a cloud warehouse before working with Lekka Analytics?",
-    a: "Not at all. Many of our clients start with Excel spreadsheets, CSV exports, Shopify/POS data, or a simple SQL database. We clean and automate what you have today—and only introduce Snowflake or cloud warehouses when your data volume genuinely benefits.",
+    q: "Do we need a cloud warehouse before deploying AI or Business Intelligence?",
+    a: "Not at all. Many companies start with Excel sheets, CSVs, Shopify/POS exports, or a Postgres/MySQL database. We unify what you have into clean BI dashboards and grounded AI workflows today—and scale into Snowflake when your data volume calls for it.",
   },
   {
     q: "How is working with Lekka Analytics different from hiring a large agency?",
-    a: "Lekka Analytics is an independent data analytics company founded by Sai Krishna. You work directly with the analyst building your reports, SQL models, Power BI/Tableau dashboards, and AI automation—with plain-language communication and zero agency handoff delays.",
+    a: "Lekka Analytics is an independent AI and Business Intelligence company founded by Sai Krishna. You work directly with the engineer and analyst building your RAG assistants, AI workflow agents, SQL/Snowflake models, and Power BI/Tableau dashboards.",
   },
   {
     q: "How is engagement scope and delivery structured?",

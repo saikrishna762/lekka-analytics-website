@@ -19,68 +19,68 @@ interface GoalOption {
 
 const GOAL_OPTIONS: GoalOption[] = [
   {
-    id: "excel-automation",
-    label: "Automate Manual Excel Reporting",
-    recommendedTier: "Automation & Dashboards (Flagship)",
+    id: "ai-rag",
+    label: "Deploy Generative AI & Grounded RAG Assistant",
+    recommendedTier: "AI Agents & Enterprise BI (Flagship)",
     offerLabel: "Christmas Offer • Up to 50% Off",
-    focusTag: "Excel / SQL",
-    serviceParam: "Automation & Dashboards",
+    focusTag: "GenAI & RAG",
+    serviceParam: "Generative AI and RAG Solutions",
     deliverables: [
-      "Consolidate multiple Excel/CSV exports into one clean workflow",
-      "Same formulas, formatting, and KPI calculations every cycle",
-      "Automated recurring summary tables ready for leadership",
+      "Grounded RAG assistant over your company SOPs, docs & product catalog",
+      "Server-side Cloudflare Worker + Gemini API with zero key exposure",
+      "Hallucination guardrails, citations & automated lead capture",
+    ],
+  },
+  {
+    id: "ai-agents",
+    label: "AI Agents & Operational Workflow Automation",
+    recommendedTier: "AI Agents & Enterprise BI",
+    offerLabel: "Christmas Offer • Up to 50% Off",
+    focusTag: "AI Agents",
+    serviceParam: "AI Agents and Workflow Automation",
+    deliverables: [
+      "Automated lead qualification, ticket triage & CRM enrichment",
+      "Scheduled AI-generated executive KPI summaries & alerts",
+      "Reliable webhook & Supabase/database automation pipelines",
     ],
   },
   {
     id: "bi-dashboards",
-    label: "Executive Power BI / Tableau Dashboards",
-    recommendedTier: "Automation & Dashboards",
+    label: "Executive Power BI / Tableau Business Intelligence",
+    recommendedTier: "BI & Analytics Foundation",
     offerLabel: "Christmas Offer • Up to 50% Off",
     focusTag: "Power BI / Tableau",
     serviceParam: "Business Intelligence and Reporting",
     deliverables: [
-      "Interactive KPI scorecards for sales, profit, and operations",
+      "Interactive KPI scorecards for revenue, margin, and operations",
       "Star schema data model with clean DAX / LOD calculations",
-      "Role-based Row-Level Security (RLS) where team access differs",
+      "Role-based Row-Level Security (RLS) across teams and regions",
     ],
   },
   {
     id: "customer-funnel",
-    label: "Customer & Funnel Conversion Analysis",
-    recommendedTier: "Business Analytics",
+    label: "Customer Behaviour, Retention & Funnel Intelligence",
+    recommendedTier: "Customer & Growth Intelligence",
     offerLabel: "Christmas Offer • Up to 50% Off",
     focusTag: "Funnel & RFM",
-    serviceParam: "Funnel Analysis and Conversion Optimization",
+    serviceParam: "Customer Behaviour Analytics",
     deliverables: [
       "Step-by-step drop-off diagnostics across product view, cart & checkout",
-      "Repeat-purchase & high-value customer segmentation (RFM)",
-      "Plain-language action plan highlighting highest-impact fixes",
+      "Repeat-purchase & high-value customer segmentation (RFM / LTV)",
+      "Prioritized conversion recommendations backed by behavioral data",
     ],
   },
   {
-    id: "basic-kpi",
-    label: "Clean Up & Structure One Defined Report",
-    recommendedTier: "Basic Reporting",
+    id: "cloud-warehouse",
+    label: "Snowflake, SQL, Python & Automated Data Pipelines",
+    recommendedTier: "Cloud Data & BI Foundation",
     offerLabel: "Christmas Offer • Up to 50% Off",
-    focusTag: "KPI Cleanup",
-    serviceParam: "Basic Reporting",
+    focusTag: "Snowflake / Python",
+    serviceParam: "Data Analytics using SQL, Python and Snowflake",
     deliverables: [
-      "Structured Excel KPI summary built from your existing files",
-      "Fix broken formulas, duplicate rows, and inconsistent dates",
-      "Clear walkthrough so your team can update it effortlessly",
-    ],
-  },
-  {
-    id: "ai-rag",
-    label: "Generative AI, RAG & Workflow Automation",
-    recommendedTier: "Custom AI & Cloud Solution",
-    offerLabel: "Seasonal Offer • Free Audit",
-    focusTag: "Gemini RAG",
-    serviceParam: "Generative AI and RAG Solutions",
-    deliverables: [
-      "Grounded Gemini RAG assistant over your SOPs or product catalog",
-      "Zero client-side API key exposure using Cloudflare Workers",
-      "Automated lead capture or internal triage into Supabase/CRM",
+      "Consolidate scattered spreadsheets, SaaS exports & DBs into one layer",
+      "Production SQL, Python & Snowflake models with data quality checks",
+      "Forecasting & automated KPI delivery without manual rework",
     ],
   },
 ];
@@ -96,15 +96,15 @@ export function ReportingAuditCalculator() {
         {/* Left: Goal Selector */}
         <div className="lg:col-span-6">
           <Badge variant="accent" className="mb-3">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-blue-700" />
-            Interactive Scope Planner
+            <SlidersHorizontal className="h-3.5 w-3.5 text-teal-800" />
+            AI &amp; BI Solution Finder
           </Badge>
           <h2 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">
             Match Your Business Goal — Claim Up to 50% Off This Christmas
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-            Select the challenge slowing your team down most right now to view
-            the recommended Lekka Analytics workflow and seasonal offer.
+            Select your primary AI, Business Intelligence, or data engineering
+            priority to see the recommended Lekka Analytics architecture.
           </p>
 
           <div className="mt-6 space-y-2.5">
@@ -131,7 +131,7 @@ export function ReportingAuditCalculator() {
           </div>
         </div>
 
-        {/* Right: Instant Scope Recommendation (Midnight Slate Contrast Card) */}
+        {/* Right: Instant Scope Recommendation (Midnight Petrol Contrast Card) */}
         <div className="executive-dark-panel flex flex-col justify-between rounded-xl p-6 text-slate-100 lg:col-span-6">
           <AnimatePresence mode="wait">
             <motion.div
@@ -180,9 +180,9 @@ export function ReportingAuditCalculator() {
 
           <div className="mt-6 border-t border-slate-800 pt-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="flex items-center gap-1.5 text-xs text-slate-400">
-                <Sparkles className="h-3.5 w-3.5 text-sky-400" />
-                Free initial 20-min data audit included
+              <span className="flex items-center gap-1.5 text-xs text-slate-300">
+                <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+                Free initial 20-min AI &amp; BI audit included
               </span>
               <Button
                 href={`/contact?service=${encodeURIComponent(current.serviceParam)}`}

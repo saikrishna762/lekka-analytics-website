@@ -25,7 +25,7 @@ import { WhyLekkaDifferent } from "@/components/sections/WhyLekkaDifferent";
 export const metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "About Lekka Analytics — an independent data analytics company founded by Sai Krishna. Less manual reporting. Clearer business decisions.",
+    "About Lekka Analytics — an Artificial Intelligence & Business Intelligence company founded by Sai Krishna. Turning Data Into Decisions.",
   path: "/about",
 });
 
@@ -80,7 +80,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About Lekka Analytics"
-        title="Less Manual Reporting. Clearer Business Decisions."
+        title="Artificial Intelligence & Business Intelligence Built Around Decisions"
         description={SITE_CONFIG.studioPositioning}
       />
 
@@ -170,11 +170,11 @@ export default function AboutPage() {
           <Card hover>
             <Target className="h-6 w-6 text-emerald-700" />
             <h2 className="mt-4 font-display text-xl font-bold text-slate-900">
-              Simplify Reporting
+              Decision-First Intelligence
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              Clear, consistent reports instead of scattered spreadsheets.
-              Decisions should rest on numbers everyone in the company trusts.
+              Clean, unified Business Intelligence dashboards and KPIs instead
+              of scattered exports—so every team acts on trusted numbers.
             </p>
           </Card>
 
@@ -193,12 +193,12 @@ export default function AboutPage() {
           <Card hover>
             <Sparkles className="h-6 w-6 text-teal-700" />
             <h2 className="mt-4 font-display text-xl font-bold text-slate-900">
-              Automate Repetitive Work
+              Grounded AI &amp; Automation
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-              Recurring reports built once and reused every cycle—paired with
-              practical Gemini AI and RAG workflows where automation adds
-              measurable clarity.
+              Practical Generative AI, RAG assistants, and workflow agents
+              grounded in your verified company data—built with zero client-side
+              key exposure.
             </p>
           </Card>
         </div>
