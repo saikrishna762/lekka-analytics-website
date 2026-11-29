@@ -1,5 +1,5 @@
 import { buildCorsHeaders, jsonResponse, type Env } from "./cors";
-import { generateLekkaReply } from "./gemini";
+import { createStreamingChatResponse, generateLekkaReply } from "./gemini";
 import { insertEnquiryToSupabase } from "./supabase";
 import { validateChatPayload, validateEnquiryInput } from "./validate";
 
@@ -40,6 +40,15 @@ const worker = {
       const validation = validateChatPayload(body);
       if (!validation.ok) {
         return jsonResponse({ error: validation.error }, 400, corsHeaders);
+      }
+
+      const wantsStream =
+        typeof body === "object" &&
+        body !== null &&
+        (body as { stream?: unknown }).stream === true;
+
+      if (wantsStream) {
+        return createStreamingChatResponse(env, validation.messages, corsHeaders);
       }
 
       try {

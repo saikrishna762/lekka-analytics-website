@@ -19,7 +19,7 @@ import {
 import { SERVICES } from "@/data/services";
 import {
   ApiError,
-  sendChatMessage,
+  streamChatMessage,
   submitEnquiry,
   type ChatHistoryMessage,
 } from "@/lib/api";
@@ -84,26 +84,55 @@ export function LekkaAssistant() {
       content: text,
     };
 
-    const nextMessages = [...messages, userMsg];
-    setMessages(nextMessages);
+    const assistantMsgId = createMessageId("assistant");
+    const placeholderAssistant: DisplayMessage = {
+      id: assistantMsgId,
+      role: "assistant",
+      content: "",
+    };
+
+    const historyPayload: ChatHistoryMessage[] = [...messages, userMsg]
+      .filter((m) => !m.error)
+      .slice(-12)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    setMessages((prev) => [...prev, userMsg, placeholderAssistant]);
     if (!textOverride) setInput("");
     setIsLoading(true);
 
     try {
-      const historyPayload: ChatHistoryMessage[] = nextMessages
-        .filter((m) => !m.error)
-        .slice(-12)
-        .map((m) => ({ role: m.role, content: m.content }));
+      const response = await streamChatMessage(historyPayload, {
+        onToken: (token) => {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantMsgId ? { ...m, content: m.content + token } : m
+            )
+          );
+        },
+        onDone: (meta) => {
+          if (meta.recommendedServices && meta.recommendedServices.length > 0) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMsgId
+                  ? { ...m, recommendedServices: meta.recommendedServices }
+                  : m
+              )
+            );
+          }
+        },
+      });
 
-      const response = await sendChatMessage(historyPayload);
-
-      const assistantMsg: DisplayMessage = {
-        id: createMessageId("assistant"),
-        role: "assistant",
-        content: response.reply,
-        recommendedServices: response.recommendedServices,
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === assistantMsgId
+            ? {
+                ...m,
+                content: m.content || response.reply,
+                recommendedServices: response.recommendedServices,
+              }
+            : m
+        )
+      );
 
       if (response.extractedLead) {
         const lead = response.extractedLead;
@@ -132,7 +161,7 @@ export function LekkaAssistant() {
           : "Unable to reach Lekka AI Assistant right now. You can still submit your enquiry directly below or on our Contact page.";
 
       setMessages((prev) => [
-        ...prev,
+        ...prev.filter((m) => m.id !== assistantMsgId || m.content.length > 0),
         {
           id: createMessageId("err"),
           role: "assistant",
@@ -288,7 +317,14 @@ export function LekkaAssistant() {
                           : "border border-slate-200 bg-white text-slate-800 shadow-2xs"
                       }`}
                     >
-                      <p className="whitespace-pre-wrap">{msg.content}</p>
+                      {msg.content ? (
+                        <p className="whitespace-pre-wrap">{msg.content}</p>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-slate-500">
+                          <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-700" />
+                          <span>Thinking...</span>
+                        </span>
+                      )}
 
                       {msg.recommendedServices &&
                         msg.recommendedServices.length > 0 && (
@@ -309,15 +345,6 @@ export function LekkaAssistant() {
                   </div>
                 );
               })}
-
-              {isLoading && (
-                <div className="flex items-center gap-2.5 text-xs text-slate-500">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-emerald-700">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  </span>
-                  <span>Analyzing your requirements...</span>
-                </div>
-              )}
 
               {/* Quick suggestion chips */}
               {messages.length <= 2 && !showLeadForm && (
